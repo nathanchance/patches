@@ -1,7 +1,7 @@
-From 77a9acbd516ac2bade7e02619c2505a52e0a6031 Mon Sep 17 00:00:00 2001
+From ae15e405fe860a2076bc3a6f3dc55f3ffa8f0147 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sat, 14 Nov 2026 21:41:48 -0700
-Subject: [PATCH 22/37] FROMGIT: floppy: Avoid unsequenced accesses to jiffies
+Subject: [PATCH 20/35] FROMGIT: floppy: Avoid unsequenced accesses to jiffies
  in show_floppy()
 
 After a recent improvement in clang to warn on unsequenced accesses to
@@ -34,10 +34,10 @@ Link: https://github.com/evdenis/linux-floppy/commit/c1a8feb71ba8613108b212c705a
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/block/floppy.c b/drivers/block/floppy.c
-index 5d29791ec012..63e5c09d92a7 100644
+index 7f71fc3aaf28..9428b7426b93 100644
 --- a/drivers/block/floppy.c
 +++ b/drivers/block/floppy.c
-@@ -1825,13 +1825,14 @@ static void reset_fdc(void)
+@@ -1828,13 +1828,14 @@ static void reset_fdc(void)
  
  static void show_floppy(int fdc)
  {

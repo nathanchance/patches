@@ -1,7 +1,7 @@
-From 959ec6e4753e5815cde856a077976c2c62b24ddf Mon Sep 17 00:00:00 2001
+From 55fbff717dec44ccbb10376a2a1413b0993f9b1c Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sun, 15 Nov 2026 14:18:07 -0700
-Subject: [PATCH 23/37] FROMGIT: powerpc/xmon: Avoid unsequenced accesses to
+Subject: [PATCH 21/35] FROMGIT: powerpc/xmon: Avoid unsequenced accesses to
  tsk in show_task()
 
 After a recent improvement in clang to warn on unsequenced accesses to

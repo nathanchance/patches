@@ -1,7 +1,7 @@
-From 4bf54dd20628016b654fc510f9e7eee073564778 Mon Sep 17 00:00:00 2001
+From 6035bcbe2d13cd80135e95aea16e9e062a7d83b0 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sun, 15 Nov 2026 20:37:57 -0700
-Subject: [PATCH 21/37] FROMGIT: blk-throttle: Avoid unsequenced accesses to
+Subject: [PATCH 19/35] FROMGIT: blk-throttle: Avoid unsequenced accesses to
  jiffies in throtl_schedule_pending_timer()
 
 After a recent improvement in clang to warn on unsequenced accesses to
@@ -40,7 +40,7 @@ Link: https://git.kernel.org/axboe/c/ae1171f38098098e88c13c38e462d27babb50038
  1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/block/blk-throttle.c b/block/blk-throttle.c
-index 7ae61c3f887e..6efd33386510 100644
+index 084ae45efd11..60f49c690ff8 100644
 --- a/block/blk-throttle.c
 +++ b/block/blk-throttle.c
 @@ -586,7 +586,8 @@ static void throtl_dequeue_tg(struct throtl_grp *tg)

@@ -1,7 +1,7 @@
-From 001e0108d6cf566aa2733899823c686692e0a0ac Mon Sep 17 00:00:00 2001
+From 5390186746d232eec0d19048534dda6ad8614fa0 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sat, 14 Nov 2026 21:38:26 -0700
-Subject: [PATCH 19/37] UPSTREAM: net: microchip: encx24j600: Avoid unsequenced
+Subject: [PATCH 17/35] UPSTREAM: net: microchip: encx24j600: Avoid unsequenced
  accesses to jiffies in encx24j600_tx()
 
 After a recent improvement in clang to warn on unsequenced accesses to
