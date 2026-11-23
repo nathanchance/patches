@@ -1,7 +1,7 @@
-From 3fa829dea797dfe9d6068d33cae34b54d68dff0c Mon Sep 17 00:00:00 2001
+From 1435f74e3b217a7124b198da6408d69eb5694514 Mon Sep 17 00:00:00 2001
 From: Kees Cook <kees@kernel.org>
 Date: Thu, 12 Dec 2024 17:28:06 -0800
-Subject: [PATCH 04/30] UPSTREAM: fortify: Hide run-time copy size from value
+Subject: [PATCH 04/28] UPSTREAM: fortify: Hide run-time copy size from value
  range tracking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -120,10 +120,10 @@ Signed-off-by: Nathan Chancellor <nathan@kernel.org>
  1 file changed, 13 insertions(+), 1 deletion(-)
 
 diff --git a/include/linux/fortify-string.h b/include/linux/fortify-string.h
-index f7e1895367fa..c0cd49d367c4 100644
+index c32fd135cf05..75b68feb6986 100644
 --- a/include/linux/fortify-string.h
 +++ b/include/linux/fortify-string.h
-@@ -645,6 +645,12 @@ __FORTIFY_INLINE bool fortify_memcpy_chk(__kernel_size_t size,
+@@ -643,6 +643,12 @@ __FORTIFY_INLINE bool fortify_memcpy_chk(__kernel_size_t size,
  	return false;
  }
  
@@ -136,7 +136,7 @@ index f7e1895367fa..c0cd49d367c4 100644
  #define __fortify_memcpy_chk(p, q, size, p_size, q_size,		\
  			     p_size_field, q_size_field, op) ({		\
  	const size_t __fortify_size = (size_t)(size);			\
-@@ -652,6 +658,8 @@ __FORTIFY_INLINE bool fortify_memcpy_chk(__kernel_size_t size,
+@@ -650,6 +656,8 @@ __FORTIFY_INLINE bool fortify_memcpy_chk(__kernel_size_t size,
  	const size_t __q_size = (q_size);				\
  	const size_t __p_size_field = (p_size_field);			\
  	const size_t __q_size_field = (q_size_field);			\
@@ -145,7 +145,7 @@ index f7e1895367fa..c0cd49d367c4 100644
  	WARN_ONCE(fortify_memcpy_chk(__fortify_size, __p_size,		\
  				     __q_size, __p_size_field,		\
  				     __q_size_field, #op),		\
-@@ -659,7 +667,11 @@ __FORTIFY_INLINE bool fortify_memcpy_chk(__kernel_size_t size,
+@@ -657,7 +665,11 @@ __FORTIFY_INLINE bool fortify_memcpy_chk(__kernel_size_t size,
  		  __fortify_size,					\
  		  "field \"" #p "\" at " __FILE__ ":" __stringify(__LINE__), \
  		  __p_size_field);					\

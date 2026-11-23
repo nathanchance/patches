@@ -1,7 +1,7 @@
-From 5edcf82c3862894e932bea62d017017325360889 Mon Sep 17 00:00:00 2001
+From 6ef85fcf942b145de7ab18bb849075be2793a404 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sun, 15 Nov 2026 21:45:22 -0700
-Subject: [PATCH 14/30] UPSTREAM: qca_spi: Avoid unsequenced accesses to
+Subject: [PATCH 12/28] UPSTREAM: qca_spi: Avoid unsequenced accesses to
  jiffies in qcaspi_netdev_tx_timeout()
 
 After a recent improvement in clang to warn on unsequenced accesses to

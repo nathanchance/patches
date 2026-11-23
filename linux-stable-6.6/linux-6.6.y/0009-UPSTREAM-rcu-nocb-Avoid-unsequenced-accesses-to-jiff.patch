@@ -1,7 +1,7 @@
-From ea52bfac23dfb9a382b0670ecc66c43e6f825a7a Mon Sep 17 00:00:00 2001
+From a4c9075f9d379c259ffe9ec2b5e88b6f7086b932 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sat, 14 Nov 2026 21:26:10 -0700
-Subject: [PATCH 11/30] UPSTREAM: rcu/nocb: Avoid unsequenced accesses to
+Subject: [PATCH 09/28] UPSTREAM: rcu/nocb: Avoid unsequenced accesses to
  jiffies in show_rcu_nocb_state()
 
 After a recent improvement in clang to warn on unsequenced accesses to
@@ -38,10 +38,10 @@ Link: https://git.kernel.org/linus/c3f98ff6309a29979e1867bc3c9d4172755ca122
  1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/rcu/tree_nocb.h b/kernel/rcu/tree_nocb.h
-index 42b7f0d4d4d8..2a0141fd8d8f 100644
+index 4d961a420439..5f4f5331b7d7 100644
 --- a/kernel/rcu/tree_nocb.h
 +++ b/kernel/rcu/tree_nocb.h
-@@ -1644,6 +1644,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
+@@ -1621,6 +1621,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
  	struct rcu_segcblist *rsclp = &rdp->cblist;
  	bool waslocked;
  	bool wassleep;
@@ -49,7 +49,7 @@ index 42b7f0d4d4d8..2a0141fd8d8f 100644
  
  	if (rdp->nocb_gp_rdp == rdp)
  		show_rcu_nocb_gp_state(rdp);
-@@ -1655,6 +1656,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
+@@ -1632,6 +1633,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
  
  	sprintf(bufw, "%ld", rsclp->gp_seq[RCU_WAIT_TAIL]);
  	sprintf(bufr, "%ld", rsclp->gp_seq[RCU_NEXT_READY_TAIL]);
@@ -57,7 +57,7 @@ index 42b7f0d4d4d8..2a0141fd8d8f 100644
  	pr_info("   CB %d^%d->%d %c%c%c%c%c F%ld L%ld C%d %c%c%s%c%s%c%c q%ld %c CPU %d%s\n",
  		rdp->cpu, rdp->nocb_gp_rdp->cpu,
  		nocb_next_rdp ? nocb_next_rdp->cpu : -1,
-@@ -1663,8 +1665,8 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
+@@ -1640,8 +1642,8 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
  		"lL"[raw_spin_is_locked(&rdp->nocb_lock)],
  		"sS"[!!rdp->nocb_cb_sleep],
  		".W"[swait_active(&rdp->nocb_cb_wq)],

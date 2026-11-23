@@ -1,7 +1,7 @@
-From 79d75b9aedda7e0fe2a4fe9f76987abe29e854dd Mon Sep 17 00:00:00 2001
+From 82f57f19dd5786b62f660f691a797138bb36170f Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Fri, 30 Oct 2026 20:36:00 -0700
-Subject: [PATCH 28/30] HACK: LONGTERM: riscv: Remove '__init' from
+Subject: [PATCH 26/28] HACK: LONGTERM: riscv: Remove '__init' from
  create_p*_mapping()
 
 Link: https://github.com/ClangBuiltLinux/linux/issues/2170
@@ -12,7 +12,7 @@ Signed-off-by: Nathan Chancellor <nathan@kernel.org>
  2 files changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/arch/riscv/include/asm/pgtable.h b/arch/riscv/include/asm/pgtable.h
-index 13c331c9cbca..2868f9c13743 100644
+index dcdf285b63c1..bc8ae7ef53d3 100644
 --- a/arch/riscv/include/asm/pgtable.h
 +++ b/arch/riscv/include/asm/pgtable.h
 @@ -168,7 +168,7 @@ struct pt_alloc_ops {

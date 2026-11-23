@@ -1,7 +1,7 @@
-From 7bf8ebac002538104e51a4559e16efe891501708 Mon Sep 17 00:00:00 2001
+From 649b66ea12e37f9ec12c24142e1c6a3f64f39f8c Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sat, 14 Nov 2026 21:35:33 -0700
-Subject: [PATCH 19/30] SUBMITTED: lkdtm/bugs: Remove volatile from
+Subject: [PATCH 17/28] SUBMITTED: lkdtm/bugs: Remove volatile from
  element_count
 
 After a recent improvement in clang to warn on unsequenced accesses to
