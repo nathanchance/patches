@@ -1,7 +1,7 @@
-From 437e5d4ead452538680e30655548422b3e8f7ad1 Mon Sep 17 00:00:00 2001
+From 730e6aac61181c38ceeb55172586de9fb73abfd9 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Tue, 7 Sep 2021 16:41:55 -0700
-Subject: [PATCH 23/29] HACK: LONGTERM: Disable -Wframe-larger-than= for clang
+Subject: [PATCH 22/28] HACK: LONGTERM: Disable -Wframe-larger-than= for clang
 
 There are a lot of these warnings right now so disable the warning for
 now until they can be triaged and fixed.
@@ -13,7 +13,7 @@ Signed-off-by: Nathan Chancellor <nathan@kernel.org>
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 5a6415cfd828..454839120189 100644
+index ea40711c74f3..8c31c769449e 100644
 --- a/lib/Kconfig.debug
 +++ b/lib/Kconfig.debug
 @@ -439,8 +439,9 @@ config GDB_SCRIPTS

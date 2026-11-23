@@ -1,7 +1,7 @@
-From 7a026930ea651e5f911dbb6c763b92e9741df10a Mon Sep 17 00:00:00 2001
+From 50bfe398260838eb90173c2fe009373d327bee39 Mon Sep 17 00:00:00 2001
 From: Niklas Schnelle <niklas@komani.de>
 Date: Mon, 10 May 2021 16:52:33 +0200
-Subject: [PATCH 21/29] REJECTED: risc-v: Use generic io.h helpers for nommu
+Subject: [PATCH 20/28] REJECTED: risc-v: Use generic io.h helpers for nommu
 
 Without MMU support PCI_IOBASE is left undefined because PCI_IO_END is
 VMEMMAP_START. Nevertheless the in*()/out*() helper macros are left
