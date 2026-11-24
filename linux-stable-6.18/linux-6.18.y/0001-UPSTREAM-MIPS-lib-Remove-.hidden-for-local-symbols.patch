@@ -1,4 +1,4 @@
-From 0d844fa6df6becfbb93db76b217bbccca6a232a0 Mon Sep 17 00:00:00 2001
+From d37a623667d58c7cd8cd070005aee1c9f1d206d6 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Mon, 8 Jun 2026 20:36:25 -0700
 Subject: [PATCH 01/19] UPSTREAM: MIPS: lib: Remove '.hidden' for local symbols
@@ -69,7 +69,7 @@ index 79405c32cc85..ab087406da66 100644
  
  #ifdef CONFIG_CPU_NO_LOAD_STORE_LR
 
-base-commit: fd7cfd39c88596fec816639ad83cbf3e9d316372
+base-commit: 4700e3adf3b24b39dd4929e9c6d62811ba3ccea8
 -- 
 2.56.1
 

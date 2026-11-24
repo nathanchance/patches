@@ -1,4 +1,4 @@
-From 9e91c8a4b53d896eadf9de65433b42b317a78b64 Mon Sep 17 00:00:00 2001
+From fcfa595c784a0fd31246622cb4971296a0b98f47 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sat, 14 Nov 2026 21:26:10 -0700
 Subject: [PATCH 03/19] UPSTREAM: rcu/nocb: Avoid unsequenced accesses to
@@ -38,10 +38,10 @@ Link: https://git.kernel.org/linus/c3f98ff6309a29979e1867bc3c9d4172755ca122
  1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/rcu/tree_nocb.h b/kernel/rcu/tree_nocb.h
-index e6cd56603cad..22dfe89c670d 100644
+index 140092b68646..fb6d2169b842 100644
 --- a/kernel/rcu/tree_nocb.h
 +++ b/kernel/rcu/tree_nocb.h
-@@ -1559,6 +1559,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
+@@ -1541,6 +1541,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
  	struct rcu_segcblist *rsclp = &rdp->cblist;
  	bool waslocked;
  	bool wassleep;
@@ -49,7 +49,7 @@ index e6cd56603cad..22dfe89c670d 100644
  
  	if (rdp->nocb_gp_rdp == rdp)
  		show_rcu_nocb_gp_state(rdp);
-@@ -1577,6 +1578,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
+@@ -1559,6 +1560,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
  		      rsclp->gp_seq[RCU_NEXT_READY_TAIL]);
  	sprintf(bufn, "%ld", rsclp->seglen[RCU_NEXT_TAIL]);
  	sprintf(bufb, "%ld", rcu_cblist_n_cbs(&rdp->nocb_bypass));
@@ -57,7 +57,7 @@ index e6cd56603cad..22dfe89c670d 100644
  	pr_info("   CB %d^%d->%d %c%c%c%c%c F%ld L%ld C%d %c%s%c%s%c%s%c%s%c%s q%ld %c CPU %d%s\n",
  		rdp->cpu, rdp->nocb_gp_rdp->cpu,
  		nocb_next_rdp ? nocb_next_rdp->cpu : -1,
-@@ -1585,8 +1587,8 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
+@@ -1567,8 +1569,8 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
  		"lL"[raw_spin_is_locked(&rdp->nocb_lock)],
  		"sS"[!!rdp->nocb_cb_sleep],
  		".W"[swait_active(&rdp->nocb_cb_wq)],

@@ -1,4 +1,4 @@
-From 51afcdce4d5ef17ba9e397c15446ce9983f0d790 Mon Sep 17 00:00:00 2001
+From 30582a526561e1a0b6fdbe29ae6579366b6a4be1 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sun, 15 Nov 2026 20:37:57 -0700
 Subject: [PATCH 07/19] FROMGIT: blk-throttle: Avoid unsequenced accesses to
@@ -40,7 +40,7 @@ Link: https://git.kernel.org/axboe/c/ae1171f38098098e88c13c38e462d27babb50038
  1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/block/blk-throttle.c b/block/blk-throttle.c
-index 64e78c79a7b4..4e2c16469259 100644
+index 36f8dc324d79..565f8bab947f 100644
 --- a/block/blk-throttle.c
 +++ b/block/blk-throttle.c
 @@ -458,7 +458,8 @@ static void throtl_dequeue_tg(struct throtl_grp *tg)
