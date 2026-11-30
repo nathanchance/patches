@@ -1,4 +1,4 @@
-From 57e5295a6e3b18e46988b1b4fa3f5bfda652501d Mon Sep 17 00:00:00 2001
+From 6cdeaa64bcf80ce19438d9f5a862bd891336712d Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Mon, 16 Nov 2026 13:55:26 -0700
 Subject: [PATCH 10/19] SUBMITTED: sched/topology: Avoid unsequenced accesses
@@ -45,7 +45,7 @@ Signed-off-by: Nathan Chancellor <nathan@kernel.org>
  1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
-index 35478aa2536f..f6f447266c5f 100644
+index e3bf754e081c..839697637b9d 100644
 --- a/kernel/sched/topology.c
 +++ b/kernel/sched/topology.c
 @@ -1630,6 +1630,7 @@ sd_init(struct sched_domain_topology_level *tl,
