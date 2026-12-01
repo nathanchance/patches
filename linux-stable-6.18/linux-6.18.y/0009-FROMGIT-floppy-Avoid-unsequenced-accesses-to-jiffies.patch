@@ -1,7 +1,7 @@
-From ea35d8e4ec19c369a01495cb3367cbfe173ea95e Mon Sep 17 00:00:00 2001
+From 86901cc4cf691b474c465d67a14cb74c987d19b3 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sat, 14 Nov 2026 21:41:48 -0700
-Subject: [PATCH 08/19] FROMGIT: floppy: Avoid unsequenced accesses to jiffies
+Subject: [PATCH 09/20] FROMGIT: floppy: Avoid unsequenced accesses to jiffies
  in show_floppy()
 
 After a recent improvement in clang to warn on unsequenced accesses to

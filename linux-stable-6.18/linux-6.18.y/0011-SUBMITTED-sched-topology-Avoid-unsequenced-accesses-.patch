@@ -1,7 +1,7 @@
-From 6cdeaa64bcf80ce19438d9f5a862bd891336712d Mon Sep 17 00:00:00 2001
+From 0cabd1fdf37e39edd5202c46c446a2f1ad631040 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Mon, 16 Nov 2026 13:55:26 -0700
-Subject: [PATCH 10/19] SUBMITTED: sched/topology: Avoid unsequenced accesses
+Subject: [PATCH 11/20] SUBMITTED: sched/topology: Avoid unsequenced accesses
  to jiffies in sd_init()
 
 After a recent improvement in clang to warn on unsequenced accesses to

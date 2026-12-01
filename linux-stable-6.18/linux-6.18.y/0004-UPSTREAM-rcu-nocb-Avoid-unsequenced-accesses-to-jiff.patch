@@ -1,7 +1,7 @@
-From 360a2256fa155af4640c33c86ec23dd31d06e49b Mon Sep 17 00:00:00 2001
+From 52294b5d16dc56779ec51fdd4429e5a6e1b4026b Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sat, 14 Nov 2026 21:26:10 -0700
-Subject: [PATCH 03/19] UPSTREAM: rcu/nocb: Avoid unsequenced accesses to
+Subject: [PATCH 04/20] UPSTREAM: rcu/nocb: Avoid unsequenced accesses to
  jiffies in show_rcu_nocb_state()
 
 After a recent improvement in clang to warn on unsequenced accesses to

@@ -1,7 +1,7 @@
-From 2bdba71ef56ad7929d16a9a89e67ab68a2564308 Mon Sep 17 00:00:00 2001
+From 6db95ab7fafda158c5a074d87cbb542dccf6ad46 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Thu, 29 Oct 2026 14:50:23 +0100
-Subject: [PATCH 19/19] UPSTREAM: arm64: Drop stdint.h type overrides from
+Subject: [PATCH 20/20] UPSTREAM: arm64: Drop stdint.h type overrides from
  asm/neon-intrinsics.h
 
 None of the users of NEON intrinsics include <linux/types.h> anymore,
