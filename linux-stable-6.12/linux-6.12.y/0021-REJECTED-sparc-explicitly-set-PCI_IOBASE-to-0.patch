@@ -1,7 +1,7 @@
-From 00bfe1902b1fdc922e34512bb3c2d94eb7118bf5 Mon Sep 17 00:00:00 2001
+From 516d71d64392aab0333d2c1a6821e9f07cd14b2e Mon Sep 17 00:00:00 2001
 From: Niklas Schnelle <schnelle@linux.ibm.com>
 Date: Mon, 10 May 2021 16:52:32 +0200
-Subject: [PATCH 19/28] REJECTED: sparc: explicitly set PCI_IOBASE to 0
+Subject: [PATCH 21/28] REJECTED: sparc: explicitly set PCI_IOBASE to 0
 
 Instead of relying on the fallback in asm-generic/io.h which sets
 PCI_IOBASE 0 if it is not defined set it explicitly.
