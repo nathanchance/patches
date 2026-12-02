@@ -1,7 +1,7 @@
-From 8dbefcb095511a08c3f2257439368649dcd3151c Mon Sep 17 00:00:00 2001
+From e39e51c5658671df8e259871b23ce2124b7eaff2 Mon Sep 17 00:00:00 2001
 From: Niklas Schnelle <schnelle@linux.ibm.com>
 Date: Mon, 10 May 2021 16:52:34 +0200
-Subject: [PATCH 21/28] REJECTED: asm-generic/io.h: warn in inb() and friends
+Subject: [PATCH 23/28] REJECTED: asm-generic/io.h: warn in inb() and friends
  with undefined PCI_IOBASE
 
 When PCI_IOBASE is not defined, it is set to 0 such that it is ignored
