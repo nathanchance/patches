@@ -1,0 +1,234 @@
+From 2b885c3062d772ab5d5ca76ecc9dc6c3b88e4bbb Mon Sep 17 00:00:00 2001
+From: Nathan Chancellor <nathan@kernel.org>
+Date: Wed, 2 Dec 2026 13:14:22 -0700
+Subject: [PATCH 14/20] WIP: arm64: xor-neon: Avoid using neon-intrinsics.h
+ with linux/types.h
+
+Link: https://lore.kernel.org/20261202201303.GA3614410@ax162/
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+---
+ arch/arm64/lib/Makefile        |  2 +-
+ arch/arm64/lib/xor-neon-init.c | 40 +++++++++++++++++++++++++++++
+ arch/arm64/lib/xor-neon.c      | 46 ++++++----------------------------
+ arch/arm64/lib/xor-neon.h      | 37 +++++++++++++++++++++++++++
+ 4 files changed, 86 insertions(+), 39 deletions(-)
+ create mode 100644 arch/arm64/lib/xor-neon-init.c
+ create mode 100644 arch/arm64/lib/xor-neon.h
+
+diff --git a/arch/arm64/lib/Makefile b/arch/arm64/lib/Makefile
+index a74507503a4a..6c7a31c8533c 100644
+--- a/arch/arm64/lib/Makefile
++++ b/arch/arm64/lib/Makefile
+@@ -10,7 +10,7 @@ lib-y		:= clear_user.o delay.o copy_from_user.o		\
+ 		   strnlen.o strchr.o strrchr.o tishift.o
+ 
+ ifeq ($(CONFIG_KERNEL_MODE_NEON), y)
+-obj-$(CONFIG_XOR_BLOCKS)	+= xor-neon.o
++obj-$(CONFIG_XOR_BLOCKS)	+= xor-neon-init.o xor-neon.o
+ CFLAGS_xor-neon.o		+= $(CC_FLAGS_FPU)
+ CFLAGS_REMOVE_xor-neon.o	+= $(CC_FLAGS_NO_FPU)
+ endif
+diff --git a/arch/arm64/lib/xor-neon-init.c b/arch/arm64/lib/xor-neon-init.c
+new file mode 100644
+index 000000000000..ca201b17cb39
+--- /dev/null
++++ b/arch/arm64/lib/xor-neon-init.c
+@@ -0,0 +1,40 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * arch/arm64/lib/xor-neon-init.c
++ *
++ * Authors: Jackie Liu <liuyun01@kylinos.cn>
++ * Copyright (C) 2018,Tianjin KYLIN Information Technology Co., Ltd.
++ */
++
++#include <linux/raid/xor.h>
++#include <linux/module.h>
++#include "xor-neon.h"
++
++struct xor_block_template xor_block_inner_neon __ro_after_init = {
++	.name	= "__inner_neon__",
++	.do_2	= xor_arm64_neon_2,
++	.do_3	= xor_arm64_neon_3,
++	.do_4	= xor_arm64_neon_4,
++	.do_5	= xor_arm64_neon_5,
++};
++EXPORT_SYMBOL(xor_block_inner_neon);
++
++static int __init xor_neon_init(void)
++{
++	if (cpu_have_named_feature(SHA3)) {
++		xor_block_inner_neon.do_3 = xor_arm64_eor3_3;
++		xor_block_inner_neon.do_4 = xor_arm64_eor3_4;
++		xor_block_inner_neon.do_5 = xor_arm64_eor3_5;
++	}
++	return 0;
++}
++module_init(xor_neon_init);
++
++static void __exit xor_neon_exit(void)
++{
++}
++module_exit(xor_neon_exit);
++
++MODULE_AUTHOR("Jackie Liu <liuyun01@kylinos.cn>");
++MODULE_DESCRIPTION("ARMv8 XOR Extensions");
++MODULE_LICENSE("GPL");
+diff --git a/arch/arm64/lib/xor-neon.c b/arch/arm64/lib/xor-neon.c
+index 8fffebfa17b2..34ca063b7aa0 100644
+--- a/arch/arm64/lib/xor-neon.c
++++ b/arch/arm64/lib/xor-neon.c
+@@ -6,11 +6,10 @@
+  * Copyright (C) 2018,Tianjin KYLIN Information Technology Co., Ltd.
+  */
+ 
+-#include <linux/raid/xor.h>
+-#include <linux/module.h>
+ #include <asm/neon-intrinsics.h>
++#include "xor-neon.h"
+ 
+-static void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
++void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
+ 	const unsigned long * __restrict p2)
+ {
+ 	uint64_t *dp1 = (uint64_t *)p1;
+@@ -37,7 +36,7 @@ static void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
+ 	} while (--lines > 0);
+ }
+ 
+-static void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
++void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
+ 	const unsigned long * __restrict p2,
+ 	const unsigned long * __restrict p3)
+ {
+@@ -73,7 +72,7 @@ static void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
+ 	} while (--lines > 0);
+ }
+ 
+-static void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
++void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
+ 	const unsigned long * __restrict p2,
+ 	const unsigned long * __restrict p3,
+ 	const unsigned long * __restrict p4)
+@@ -118,7 +117,7 @@ static void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
+ 	} while (--lines > 0);
+ }
+ 
+-static void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
++void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
+ 	const unsigned long * __restrict p2,
+ 	const unsigned long * __restrict p3,
+ 	const unsigned long * __restrict p4,
+@@ -172,15 +171,6 @@ static void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
+ 	} while (--lines > 0);
+ }
+ 
+-struct xor_block_template xor_block_inner_neon __ro_after_init = {
+-	.name	= "__inner_neon__",
+-	.do_2	= xor_arm64_neon_2,
+-	.do_3	= xor_arm64_neon_3,
+-	.do_4	= xor_arm64_neon_4,
+-	.do_5	= xor_arm64_neon_5,
+-};
+-EXPORT_SYMBOL(xor_block_inner_neon);
+-
+ static inline uint64x2_t eor3(uint64x2_t p, uint64x2_t q, uint64x2_t r)
+ {
+ 	uint64x2_t res;
+@@ -191,7 +181,7 @@ static inline uint64x2_t eor3(uint64x2_t p, uint64x2_t q, uint64x2_t r)
+ 	return res;
+ }
+ 
+-static void xor_arm64_eor3_3(unsigned long bytes,
++void xor_arm64_eor3_3(unsigned long bytes,
+ 	unsigned long * __restrict p1,
+ 	const unsigned long * __restrict p2,
+ 	const unsigned long * __restrict p3)
+@@ -226,7 +216,7 @@ static void xor_arm64_eor3_3(unsigned long bytes,
+ 	} while (--lines > 0);
+ }
+ 
+-static void xor_arm64_eor3_4(unsigned long bytes,
++void xor_arm64_eor3_4(unsigned long bytes,
+ 	unsigned long * __restrict p1,
+ 	const unsigned long * __restrict p2,
+ 	const unsigned long * __restrict p3,
+@@ -270,7 +260,7 @@ static void xor_arm64_eor3_4(unsigned long bytes,
+ 	} while (--lines > 0);
+ }
+ 
+-static void xor_arm64_eor3_5(unsigned long bytes,
++void xor_arm64_eor3_5(unsigned long bytes,
+ 	unsigned long * __restrict p1,
+ 	const unsigned long * __restrict p2,
+ 	const unsigned long * __restrict p3,
+@@ -316,23 +306,3 @@ static void xor_arm64_eor3_5(unsigned long bytes,
+ 		dp5 += 8;
+ 	} while (--lines > 0);
+ }
+-
+-static int __init xor_neon_init(void)
+-{
+-	if (cpu_have_named_feature(SHA3)) {
+-		xor_block_inner_neon.do_3 = xor_arm64_eor3_3;
+-		xor_block_inner_neon.do_4 = xor_arm64_eor3_4;
+-		xor_block_inner_neon.do_5 = xor_arm64_eor3_5;
+-	}
+-	return 0;
+-}
+-module_init(xor_neon_init);
+-
+-static void __exit xor_neon_exit(void)
+-{
+-}
+-module_exit(xor_neon_exit);
+-
+-MODULE_AUTHOR("Jackie Liu <liuyun01@kylinos.cn>");
+-MODULE_DESCRIPTION("ARMv8 XOR Extensions");
+-MODULE_LICENSE("GPL");
+diff --git a/arch/arm64/lib/xor-neon.h b/arch/arm64/lib/xor-neon.h
+new file mode 100644
+index 000000000000..f0a30af1ef33
+--- /dev/null
++++ b/arch/arm64/lib/xor-neon.h
+@@ -0,0 +1,37 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * arch/arm64/lib/xor-neon.h
++ *
++ * Authors: Jackie Liu <liuyun01@kylinos.cn>
++ * Copyright (C) 2018,Tianjin KYLIN Information Technology Co., Ltd.
++ */
++
++void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
++	const unsigned long * __restrict p2);
++void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
++	const unsigned long * __restrict p2,
++	const unsigned long * __restrict p3);
++void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
++	const unsigned long * __restrict p2,
++	const unsigned long * __restrict p3,
++	const unsigned long * __restrict p4);
++void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
++	const unsigned long * __restrict p2,
++	const unsigned long * __restrict p3,
++	const unsigned long * __restrict p4,
++	const unsigned long * __restrict p5);
++void xor_arm64_eor3_3(unsigned long bytes,
++	unsigned long * __restrict p1,
++	const unsigned long * __restrict p2,
++	const unsigned long * __restrict p3);
++void xor_arm64_eor3_4(unsigned long bytes,
++	unsigned long * __restrict p1,
++	const unsigned long * __restrict p2,
++	const unsigned long * __restrict p3,
++	const unsigned long * __restrict p4);
++void xor_arm64_eor3_5(unsigned long bytes,
++	unsigned long * __restrict p1,
++	const unsigned long * __restrict p2,
++	const unsigned long * __restrict p3,
++	const unsigned long * __restrict p4,
++	const unsigned long * __restrict p5);
+-- 
+2.56.1
+
