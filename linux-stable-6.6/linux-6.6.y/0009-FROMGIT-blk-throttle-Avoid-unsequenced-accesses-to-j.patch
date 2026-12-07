@@ -1,7 +1,7 @@
-From 0e299098ca9adcd5b1a065c79af6208506708383 Mon Sep 17 00:00:00 2001
+From 49aca84ba6dec0edd7116756ceb45476e89c8d53 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sun, 15 Nov 2026 20:37:57 -0700
-Subject: [PATCH 13/28] FROMGIT: blk-throttle: Avoid unsequenced accesses to
+Subject: [PATCH 09/23] FROMGIT: blk-throttle: Avoid unsequenced accesses to
  jiffies in throtl_schedule_pending_timer()
 
 After a recent improvement in clang to warn on unsequenced accesses to
@@ -40,10 +40,10 @@ Link: https://git.kernel.org/axboe/c/ae1171f38098098e88c13c38e462d27babb50038
  1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/block/blk-throttle.c b/block/blk-throttle.c
-index a765db9fc46d..346b9f464ffc 100644
+index 8b7d6d9883d2..c5bc25f2b480 100644
 --- a/block/blk-throttle.c
 +++ b/block/blk-throttle.c
-@@ -586,7 +586,8 @@ static void throtl_dequeue_tg(struct throtl_grp *tg)
+@@ -595,7 +595,8 @@ static void throtl_dequeue_tg(struct throtl_grp *tg)
  static void throtl_schedule_pending_timer(struct throtl_service_queue *sq,
  					  unsigned long expires)
  {
@@ -53,7 +53,7 @@ index a765db9fc46d..346b9f464ffc 100644
  
  	/*
  	 * Since we are adjusting the throttle limit dynamically, the sleep
-@@ -599,7 +600,7 @@ static void throtl_schedule_pending_timer(struct throtl_service_queue *sq,
+@@ -608,7 +609,7 @@ static void throtl_schedule_pending_timer(struct throtl_service_queue *sq,
  		expires = max_expire;
  	mod_timer(&sq->pending_timer, expires);
  	throtl_log(sq, "schedule timer. delay=%lu jiffies=%lu",

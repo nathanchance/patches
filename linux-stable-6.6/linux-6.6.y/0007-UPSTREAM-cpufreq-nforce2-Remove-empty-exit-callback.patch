@@ -1,7 +1,7 @@
-From c7beded99dfc98db7867b6a8e70029a46d70d9f0 Mon Sep 17 00:00:00 2001
+From 74daf0a666b46c4795be4e526d776011f8a3e448 Mon Sep 17 00:00:00 2001
 From: Viresh Kumar <viresh.kumar@linaro.org>
 Date: Thu, 4 Jul 2024 12:23:52 +0530
-Subject: [PATCH 07/28] UPSTREAM: cpufreq: nforce2: Remove empty exit()
+Subject: [PATCH 07/23] UPSTREAM: cpufreq: nforce2: Remove empty exit()
  callback
 
 The exit() callback is optional, remove the empty one.
