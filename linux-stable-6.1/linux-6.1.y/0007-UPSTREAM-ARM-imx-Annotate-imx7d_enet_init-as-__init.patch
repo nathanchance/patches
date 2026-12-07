@@ -1,7 +1,7 @@
-From 85e540be1b079f0da5cbee835963ef6ea049ebdd Mon Sep 17 00:00:00 2001
+From dff676cd6772107af37bfd206b2a8976035e936b Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Thu, 22 Aug 2024 17:05:17 -0700
-Subject: [PATCH 07/35] UPSTREAM: ARM: imx: Annotate imx7d_enet_init() as
+Subject: [PATCH 07/30] UPSTREAM: ARM: imx: Annotate imx7d_enet_init() as
  __init
 
 After a recent LLVM change [1] that deduces __cold on functions that
