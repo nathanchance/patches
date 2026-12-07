@@ -1,7 +1,7 @@
-From fc10f399bbc25c688d044e4949f9920e1d54e077 Mon Sep 17 00:00:00 2001
+From d4e07cd7ddf380f493ce77cda917c43d2216ecd2 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Mon, 8 Jun 2026 20:36:25 -0700
-Subject: [PATCH 01/20] UPSTREAM: MIPS: lib: Remove '.hidden' for local symbols
+Subject: [PATCH 01/15] UPSTREAM: MIPS: lib: Remove '.hidden' for local symbols
 
 After a recent change in binutils that warns when local symbols have
 non-default visibility [1], there are a couple instances when building
@@ -69,7 +69,7 @@ index 79405c32cc85..ab087406da66 100644
  
  #ifdef CONFIG_CPU_NO_LOAD_STORE_LR
 
-base-commit: 2c7bb1d0212c23234a9f85123eb7a36eecc76776
+base-commit: 18432203ad73e7a43af5a25973d8c8f0746a8121
 -- 
 2.56.1
 

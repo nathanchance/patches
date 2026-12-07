@@ -1,7 +1,7 @@
-From e0b90b9cfb09cbdf2209682e38fa1b49010de627 Mon Sep 17 00:00:00 2001
+From 0edf2594160a26884a67ccd00476f02a3019ef0c Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Tue, 7 Sep 2021 16:44:34 -0700
-Subject: [PATCH 17/20] HACK: LONGTERM: Disable syscall not implemented warning
+Subject: [PATCH 12/15] HACK: LONGTERM: Disable syscall not implemented warning
 
 This used to impact -Werror and it is noisy at times so just ignore it
 for the sake of this project.
