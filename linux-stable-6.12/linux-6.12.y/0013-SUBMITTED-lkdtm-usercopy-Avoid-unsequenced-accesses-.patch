@@ -1,7 +1,7 @@
-From 9d9ac4488353a0cd9dbaa041f80d2f739b9b2f3c Mon Sep 17 00:00:00 2001
+From 0ad0807493156c38370a2b37cb0e9deba4884867 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sat, 14 Nov 2026 21:37:31 -0700
-Subject: [PATCH 18/28] SUBMITTED: lkdtm/usercopy: Avoid unsequenced accesses
+Subject: [PATCH 13/23] SUBMITTED: lkdtm/usercopy: Avoid unsequenced accesses
  to cache_size in lkdtm_usercopy_init()
 
 After a recent improvement in clang to warn on unsequenced accesses to

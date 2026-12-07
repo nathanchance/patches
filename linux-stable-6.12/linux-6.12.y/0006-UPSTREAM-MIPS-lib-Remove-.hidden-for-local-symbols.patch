@@ -1,7 +1,7 @@
-From 88e86e2688d60fe9889dc8090f237f96ce0fa647 Mon Sep 17 00:00:00 2001
+From b2879b98506b684f2f990f563236a078cf26e2c7 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Mon, 8 Jun 2026 20:36:25 -0700
-Subject: [PATCH 06/28] UPSTREAM: MIPS: lib: Remove '.hidden' for local symbols
+Subject: [PATCH 06/23] UPSTREAM: MIPS: lib: Remove '.hidden' for local symbols
 
 After a recent change in binutils that warns when local symbols have
 non-default visibility [1], there are a couple instances when building

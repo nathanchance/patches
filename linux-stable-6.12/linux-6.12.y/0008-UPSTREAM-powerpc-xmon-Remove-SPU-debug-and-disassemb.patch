@@ -1,7 +1,7 @@
-From 3d649066dfbcd71b45ace2adf5e18a746f50255d Mon Sep 17 00:00:00 2001
+From 1d3443ce6089cb9c79fbdd4636d55384e2427aac Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Wed, 18 Dec 2024 21:54:54 +1100
-Subject: [PATCH 08/28] UPSTREAM: powerpc/xmon: Remove SPU debug and
+Subject: [PATCH 08/23] UPSTREAM: powerpc/xmon: Remove SPU debug and
  disassembly
 
 Now that the IBM Cell Blade support is removed, the xmon SPU support is
@@ -890,7 +890,7 @@ index 2d13b1a5fa87..000000000000
 -#define DECODE_INSN_U9b(insn) ((UNSIGNED_EXTRACT(insn,2,14) << 7) | UNSIGNED_EXTRACT(insn,7,0))
 -
 diff --git a/arch/powerpc/xmon/xmon.c b/arch/powerpc/xmon/xmon.c
-index e6cddbb2305f..fa8c281cf402 100644
+index 6b1497db5aab..e013d9d3f0d0 100644
 --- a/arch/powerpc/xmon/xmon.c
 +++ b/arch/powerpc/xmon/xmon.c
 @@ -41,8 +41,6 @@
@@ -934,7 +934,7 @@ index e6cddbb2305f..fa8c281cf402 100644
  			if (do_step(excp))
  				return cmd;
  			break;
-@@ -4107,263 +4094,3 @@ void __init xmon_setup(void)
+@@ -4108,263 +4095,3 @@ void __init xmon_setup(void)
  	if (xmon_early)
  		debugger(NULL);
  }
