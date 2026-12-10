@@ -1,8 +1,10 @@
-From a0e8a8f74d7e8b2328fd045d47a09820752ca96f Mon Sep 17 00:00:00 2001
+From 4ae72eb70e9533a8522aecf7482147fa6b9f7bc3 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
-Date: Thu, 29 Oct 2026 14:50:23 +0100
-Subject: [PATCH 15/23] UPSTREAM: arm64: Drop stdint.h type overrides from
+Date: Wed, 9 Dec 2026 21:44:22 -0700
+Subject: [PATCH 10/23] UPSTREAM: arm64: Drop stdint.h type overrides from
  asm/neon-intrinsics.h
+
+commit a041bdbe1f3a8efa8a527a89c84d3771232b4942 upstream.
 
 None of the users of NEON intrinsics include <linux/types.h> anymore,
 and so there is no longer a need to override __INT64_TYPE__ and
@@ -19,9 +21,10 @@ that disables them as well.
 Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 Tested-by: Nathan Chancellor <nathan@kernel.org>
 Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-Cc: <stable@vger.kernel.org>
+Cc: stable@vger.kernel.org
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-Link: https://git.kernel.org/linus/a041bdbe1f3a8efa8a527a89c84d3771232b4942
+Link: https://patch.msgid.link/20261210044422.704206-2-nathan@kernel.org
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 ---
  arch/arm64/include/asm/neon-intrinsics.h | 24 +++++-------------------
  1 file changed, 5 insertions(+), 19 deletions(-)
