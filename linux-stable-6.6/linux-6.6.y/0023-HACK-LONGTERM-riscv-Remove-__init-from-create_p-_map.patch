@@ -1,4 +1,4 @@
-From 6cba3bcf4a3f6e98c3039559ee444b5f5fc7040c Mon Sep 17 00:00:00 2001
+From 257aec65892df70256288b6a6b585013ced30415 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Fri, 30 Oct 2026 20:36:00 -0700
 Subject: [PATCH 23/23] HACK: LONGTERM: riscv: Remove '__init' from
@@ -25,7 +25,7 @@ index dcdf285b63c1..bc8ae7ef53d3 100644
  #ifdef CONFIG_MMU
  /* Number of PGD entries that a user-mode program can use */
 diff --git a/arch/riscv/mm/init.c b/arch/riscv/mm/init.c
-index 70d06dfa2a86..68e6b34fb9a9 100644
+index 64750fb2f091..aed15e284326 100644
 --- a/arch/riscv/mm/init.c
 +++ b/arch/riscv/mm/init.c
 @@ -303,7 +303,7 @@ static void __init setup_bootmem(void)
