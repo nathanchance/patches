@@ -1,7 +1,7 @@
-From 6fcfd2d4a2a775a6105fd97a94f4f1f2ecdba3e2 Mon Sep 17 00:00:00 2001
+From 0663d5f7b42a7d45002b6749d2f999e778e43ac9 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Wed, 10 Jul 2024 10:31:49 -0700
-Subject: [PATCH 13/15] HACK: LONGTERM: Remove clone3() #warning from
+Subject: [PATCH 12/14] HACK: LONGTERM: Remove clone3() #warning from
  kernel/fork.c
 
 Signed-off-by: Nathan Chancellor <nathan@kernel.org>
@@ -10,10 +10,10 @@ Signed-off-by: Nathan Chancellor <nathan@kernel.org>
  1 file changed, 1 deletion(-)
 
 diff --git a/kernel/fork.c b/kernel/fork.c
-index 0c46d69fab6f..08c0e7f5abad 100644
+index 613f618f03c0..17c38b680dc2 100644
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -2919,7 +2919,6 @@ SYSCALL_DEFINE2(clone3, struct clone_args __user *, uargs, size_t, size)
+@@ -2918,7 +2918,6 @@ SYSCALL_DEFINE2(clone3, struct clone_args __user *, uargs, size_t, size)
  	pid_t set_tid[MAX_PID_NS_LEVEL];
  
  #ifdef __ARCH_BROKEN_SYS_CLONE3

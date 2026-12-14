@@ -1,7 +1,7 @@
-From d7924a11d43bd00214f53fe6c19a7c746617d85b Mon Sep 17 00:00:00 2001
+From 75a1e0187505afaf9c376e386587ea3fa3b391d8 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sun, 15 Nov 2026 20:37:57 -0700
-Subject: [PATCH 06/15] FROMGIT: blk-throttle: Avoid unsequenced accesses to
+Subject: [PATCH 05/14] FROMGIT: blk-throttle: Avoid unsequenced accesses to
  jiffies in throtl_schedule_pending_timer()
 
 After a recent improvement in clang to warn on unsequenced accesses to

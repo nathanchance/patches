@@ -1,7 +1,7 @@
-From d4e2ae221dd3256bcc32d3c1932dde7a8ca70845 Mon Sep 17 00:00:00 2001
+From f2414fa486bf5567789d917363d5b021949368a5 Mon Sep 17 00:00:00 2001
 From: Alan Maguire <alan.maguire@oracle.com>
 Date: Thu, 26 Mar 2026 14:54:36 +0000
-Subject: [PATCH 02/15] UPSTREAM: btf: Add BTF kind layout encoding to UAPI
+Subject: [PATCH 02/14] UPSTREAM: btf: Add BTF kind layout encoding to UAPI
 
 BTF kind layouts provide information to parse BTF kinds. By separating
 parsing BTF from using all the information it provides, we allow BTF
