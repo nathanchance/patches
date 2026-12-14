@@ -1,4 +1,4 @@
-From f32be085bc6ea9347528904116a3f473c32433e9 Mon Sep 17 00:00:00 2001
+From e9637ac2828aa520333b17cad7c99d6d39e3f2e8 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sat, 31 Aug 2024 19:38:00 -0700
 Subject: [PATCH 01/30] NOTCBL: REPORTED: Revert "fbdev: offb: replace
@@ -34,7 +34,7 @@ index e151b0d7b53c..cc23c792b6a9 100644
  #ifdef __BIG_ENDIAN
  		const __be32 io_of_addr[3] = { 0x01000000, 0x0, 0x0 };
 
-base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
+base-commit: 69b5e7ce35d05db6f1ce2d86e6aa3251eef12e96
 -- 
 2.56.1
 

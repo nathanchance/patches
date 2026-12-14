@@ -1,4 +1,4 @@
-From 524efb61ba302b75bbf288833019af2b21104bc9 Mon Sep 17 00:00:00 2001
+From 7cb3f95991b94838e18675e6049abfb040714258 Mon Sep 17 00:00:00 2001
 From: Catalin Marinas <catalin.marinas@arm.com>
 Date: Thu, 3 Nov 2022 18:10:34 -0700
 Subject: [PATCH 05/30] UPSTREAM: mm: Do not enable PG_arch_2 for all 64-bit
@@ -38,10 +38,10 @@ Signed-off-by: Nathan Chancellor <nathan@kernel.org>
  6 files changed, 16 insertions(+), 7 deletions(-)
 
 diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 1b8ee28f2383..4ea4da08b2d2 100644
+index 4312e0a67354..572874f5cfc0 100644
 --- a/arch/arm64/Kconfig
 +++ b/arch/arm64/Kconfig
-@@ -2123,6 +2123,7 @@ config ARM64_MTE
+@@ -2161,6 +2161,7 @@ config ARM64_MTE
  	depends on ARM64_PAN
  	select ARCH_HAS_SUBPAGE_FAULTS
  	select ARCH_USES_HIGH_VMA_FLAGS
