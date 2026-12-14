@@ -1,4 +1,4 @@
-From 279f4bc2764ccf3db2fb33046a4155ecfe2620ec Mon Sep 17 00:00:00 2001
+From c48218b9f4745524ced3733e2ef1ef4f0eaeadb0 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Fri, 30 Oct 2026 20:28:02 -0700
 Subject: [PATCH 23/23] HACK: LONGTERM: riscv: Remove '__meminit' from
@@ -25,7 +25,7 @@ index 14bbd90c2849..607ad8ef1772 100644
  #ifdef CONFIG_MMU
  /* Number of PGD entries that a user-mode program can use */
 diff --git a/arch/riscv/mm/init.c b/arch/riscv/mm/init.c
-index e52f7dabb370..1b707f5beddc 100644
+index b19df2a592c9..1ac8272b08dc 100644
 --- a/arch/riscv/mm/init.c
 +++ b/arch/riscv/mm/init.c
 @@ -320,7 +320,7 @@ static void __init setup_bootmem(void)

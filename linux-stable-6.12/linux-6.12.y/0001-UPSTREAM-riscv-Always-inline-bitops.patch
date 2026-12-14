@@ -1,4 +1,4 @@
-From 5bfcdc03ae8b937890bd7d0aa7bb4db9f9e23a69 Mon Sep 17 00:00:00 2001
+From 31f9dc91e7062f3653fa41025f7221f14afca3a9 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sat, 23 Nov 2024 19:30:19 -0700
 Subject: [PATCH 01/23] UPSTREAM: riscv: Always inline bitops
@@ -119,7 +119,7 @@ index fae152ea0508..c6bd3d8354a9 100644
  {
  	unsigned long res;
 
-base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+base-commit: d55bde4653692400e0cbb40c5400b295da34bf82
 -- 
 2.56.1
 
