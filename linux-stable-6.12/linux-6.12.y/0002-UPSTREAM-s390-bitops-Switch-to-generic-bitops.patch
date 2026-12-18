@@ -1,7 +1,7 @@
 From 2dd779f6ec39a2deebe3a8023eab20b5acc3feea Mon Sep 17 00:00:00 2001
 From: Heiko Carstens <hca@linux.ibm.com>
 Date: Fri, 13 Dec 2024 13:27:33 +0100
-Subject: [PATCH 02/22] UPSTREAM: s390/bitops: Switch to generic bitops
+Subject: [PATCH 02/17] UPSTREAM: s390/bitops: Switch to generic bitops
 
 The generic bitops implementation is nearly identical to the s390
 implementation therefore switch to the generic variant.
