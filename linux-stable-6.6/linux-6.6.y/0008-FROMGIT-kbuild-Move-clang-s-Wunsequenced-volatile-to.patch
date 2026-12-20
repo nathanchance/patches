@@ -1,7 +1,7 @@
-From ba6daa814f4a82ce7a6b08f9c7442e88edde1196 Mon Sep 17 00:00:00 2001
+From 011992a080cb3c33152b3721374de4fb3e427f02 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Thu, 17 Dec 2026 16:35:46 -0700
-Subject: [PATCH 10/17] FROMGIT: kbuild: Move clang's -Wunsequenced-volatile to
+Subject: [PATCH 08/15] FROMGIT: kbuild: Move clang's -Wunsequenced-volatile to
  W=2
 
 Clang recently added -Wunsequenced-volatile [1][2], a sub-warning of
@@ -57,7 +57,7 @@ Signed-off-by: Nathan Chancellor <nathan@kernel.org>
  1 file changed, 1 insertion(+)
 
 diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
-index 570f64e2ddf1..8810a1afc054 100644
+index 32cc19635634..25ba93967dee 100644
 --- a/scripts/Makefile.extrawarn
 +++ b/scripts/Makefile.extrawarn
 @@ -188,6 +188,7 @@ KBUILD_CFLAGS += -Wno-shift-negative-value
