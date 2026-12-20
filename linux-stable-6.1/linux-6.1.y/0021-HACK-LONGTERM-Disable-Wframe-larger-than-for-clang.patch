@@ -1,7 +1,7 @@
-From 9927ab0f104bf55b340860eb6901f738c2c8f818 Mon Sep 17 00:00:00 2001
+From f82f66c77c6b63ba32a4128e06d4d7505d415253 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Tue, 7 Sep 2021 16:41:55 -0700
-Subject: [PATCH 23/26] HACK: LONGTERM: Disable -Wframe-larger-than= for clang
+Subject: [PATCH 21/24] HACK: LONGTERM: Disable -Wframe-larger-than= for clang
 
 There are a lot of these warnings right now so disable the warning for
 now until they can be triaged and fixed.
