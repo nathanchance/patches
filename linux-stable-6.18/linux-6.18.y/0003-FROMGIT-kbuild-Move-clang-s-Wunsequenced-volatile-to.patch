@@ -1,7 +1,7 @@
-From 066c56b700b9d316c650deff5b6287b365c2cb29 Mon Sep 17 00:00:00 2001
+From 851339e1172c94cdd9eb7b61ec019e1c3acc2008 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Thu, 17 Dec 2026 16:35:46 -0700
-Subject: [PATCH 5/9] FROMGIT: kbuild: Move clang's -Wunsequenced-volatile to
+Subject: [PATCH 3/7] FROMGIT: kbuild: Move clang's -Wunsequenced-volatile to
  W=2
 
 Clang recently added -Wunsequenced-volatile [1][2], a sub-warning of

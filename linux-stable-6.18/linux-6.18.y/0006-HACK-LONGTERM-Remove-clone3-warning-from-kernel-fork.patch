@@ -1,7 +1,7 @@
-From d2b48d3114f9c5e13817ac1a3ef035345177126b Mon Sep 17 00:00:00 2001
+From 77380bc6e35fee52b8381c2ef4a9a2bf9e1b5320 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Wed, 10 Jul 2024 10:31:49 -0700
-Subject: [PATCH 8/9] HACK: LONGTERM: Remove clone3() #warning from
+Subject: [PATCH 6/7] HACK: LONGTERM: Remove clone3() #warning from
  kernel/fork.c
 
 Signed-off-by: Nathan Chancellor <nathan@kernel.org>
@@ -10,7 +10,7 @@ Signed-off-by: Nathan Chancellor <nathan@kernel.org>
  1 file changed, 1 deletion(-)
 
 diff --git a/kernel/fork.c b/kernel/fork.c
-index 613f618f03c0..17c38b680dc2 100644
+index 4bcefdc94bab..998412fdaff5 100644
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
 @@ -2918,7 +2918,6 @@ SYSCALL_DEFINE2(clone3, struct clone_args __user *, uargs, size_t, size)
