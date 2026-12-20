@@ -1,7 +1,7 @@
-From 31f9dc91e7062f3653fa41025f7221f14afca3a9 Mon Sep 17 00:00:00 2001
+From ef66b454fac0d0560cd3ce6853d2076fededeed7 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Sat, 23 Nov 2024 19:30:19 -0700
-Subject: [PATCH 01/17] UPSTREAM: riscv: Always inline bitops
+Subject: [PATCH 01/15] UPSTREAM: riscv: Always inline bitops
 
 When building allmodconfig + ThinLTO with certain versions of clang,
 arch_set_bit() may not be inlined, resulting in a modpost warning:
@@ -119,7 +119,7 @@ index fae152ea0508..c6bd3d8354a9 100644
  {
  	unsigned long res;
 
-base-commit: d55bde4653692400e0cbb40c5400b295da34bf82
+base-commit: 013075f5de70b3c9e3d12bd3fd15e18faad91552
 -- 
 2.56.1
 

@@ -1,7 +1,7 @@
-From 822bfd890b8fbaf4a5f2327550db7e81b73a6ea5 Mon Sep 17 00:00:00 2001
+From d5cdf7a2d38cb31b78e5afbf03815b4e0e5c3ea3 Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Wed, 2 Oct 2024 17:03:55 +0200
-Subject: [PATCH 04/17] UPSTREAM: locking/spinlocks: Make __raw_* lock ops
+Subject: [PATCH 04/15] UPSTREAM: locking/spinlocks: Make __raw_* lock ops
  static
 
 If CONFIG_GENERIC_LOCKBREAK=y and CONFIG_DEBUG_LOCK_ALLOC=n
