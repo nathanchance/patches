@@ -1,7 +1,7 @@
-From 9a3570bddefed37586d6f8537e494f8c423092b3 Mon Sep 17 00:00:00 2001
+From 73132c96eb8df3b3ceb029a7078a81e8f3058116 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Thu, 17 Dec 2026 16:35:46 -0700
-Subject: [PATCH 3/7] FROMGIT: kbuild: Move clang's -Wunsequenced-volatile to
+Subject: [PATCH 3/7] UPSTREAM: kbuild: Move clang's -Wunsequenced-volatile to
  W=2
 
 Clang recently added -Wunsequenced-volatile [1][2], a sub-warning of
@@ -50,8 +50,11 @@ Cc: stable@vger.kernel.org
 Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
 Link: https://github.com/llvm/llvm-project/commit/46512279b688d3db7fbda7e97420b9a398d1333 [2]
 Link: https://github.com/llvm/llvm-project/pull/248346 [3]
-Link: https://git.kernel.org/kbuild/c/017ff9d5df5d6c07f6ffaa327809ec4bd4a42dab
+Reviewed-by: Nicolas Schier <n.schier@fritz.com>
+Acked-by: Nick Desaulniers <ndesaulniers@google.com>
+Link: https://patch.msgid.link/20261217-kbuild-unsequenced-volatile-v1-1-996659b09cf7@kernel.org
 Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Link: https://git.kernel.org/linus/78630b946bdd7b6ff208d49aaab4aa1a5294620c
 ---
  scripts/Makefile.extrawarn | 1 +
  1 file changed, 1 insertion(+)
