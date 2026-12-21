@@ -1,8 +1,8 @@
-From 011992a080cb3c33152b3721374de4fb3e427f02 Mon Sep 17 00:00:00 2001
+From 2075b1ec15b2b8961cf3981d5e07e479775bc82b Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <nathan@kernel.org>
 Date: Thu, 17 Dec 2026 16:35:46 -0700
-Subject: [PATCH 08/15] FROMGIT: kbuild: Move clang's -Wunsequenced-volatile to
- W=2
+Subject: [PATCH 08/15] UPSTREAM: kbuild: Move clang's -Wunsequenced-volatile
+ to W=2
 
 Clang recently added -Wunsequenced-volatile [1][2], a sub-warning of
 -Wunsequenced, to warn when accessing a volatile object multiple times
@@ -50,8 +50,11 @@ Cc: stable@vger.kernel.org
 Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
 Link: https://github.com/llvm/llvm-project/commit/46512279b688d3db7fbda7e97420b9a398d1333 [2]
 Link: https://github.com/llvm/llvm-project/pull/248346 [3]
-Link: https://git.kernel.org/kbuild/c/017ff9d5df5d6c07f6ffaa327809ec4bd4a42dab
+Reviewed-by: Nicolas Schier <n.schier@fritz.com>
+Acked-by: Nick Desaulniers <ndesaulniers@google.com>
+Link: https://patch.msgid.link/20261217-kbuild-unsequenced-volatile-v1-1-996659b09cf7@kernel.org
 Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Link: https://git.kernel.org/linus/78630b946bdd7b6ff208d49aaab4aa1a5294620c
 ---
  scripts/Makefile.extrawarn | 1 +
  1 file changed, 1 insertion(+)
